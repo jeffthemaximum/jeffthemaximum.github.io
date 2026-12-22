@@ -70,7 +70,6 @@ h1 {
 }
 .block p { max-width: 36em; }
 
-.path-note { font-size: 13px; color: var(--ink-soft); margin: -8px 0 0; }
 h2 {
   margin: 0 0 22px;
   font-family: var(--sans);
