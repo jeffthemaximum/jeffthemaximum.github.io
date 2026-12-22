@@ -1,0 +1,200 @@
+/* Jeff Maxim. A quiet, editorial page: one serif, one sans, hairline rules,
+   one restrained accent. No cards, no gradients, no shadows. */
+
+:root {
+  --ink: #15191c;
+  --ink-soft: #4a5257;
+  --rule: rgba(21, 25, 28, 0.16);
+  --paper: #f4f4f1;
+  --accent: #9a3b2e;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+  transition: border-color .2s ease, color .2s ease;
+}
+a:hover { color: var(--accent); border-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+p { margin: 0 0 1.1em; }
+em { font-style: italic; }
+
+.page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 120px 24px 96px;
+}
+
+/* ---------- intro ---------- */
+.intro { margin-bottom: 64px; }
+h1 {
+  margin: 0 0 28px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(44px, 8vw, 68px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.standfirst {
+  font-family: var(--serif);
+  font-size: clamp(21px, 2.6vw, 25px);
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 0;
+  max-width: 30em;
+}
+
+/* ---------- body blocks ---------- */
+.block {
+  padding-top: 40px;
+  margin-top: 40px;
+  border-top: 1px solid var(--rule);
+}
+.block p { max-width: 36em; }
+
+.path-note { font-size: 13px; color: var(--ink-soft); margin: -8px 0 0; }
+h2 {
+  margin: 0 0 22px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ---------- the path: one hairline, sixteen marks ---------- */
+.path {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  height: 232px;
+}
+.path::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 118px;
+  height: 1px;
+  background: var(--ink);
+  opacity: .55;
+}
+.path li {
+  position: absolute;
+  top: 0;
+  left: var(--at);
+  width: 0;
+  height: 100%;
+}
+.dot {
+  position: absolute;
+  left: 0;
+  top: 114px;
+  width: 9px; height: 9px;
+  margin-left: -4.5px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  transition: transform .3s cubic-bezier(.2,.7,.2,1), background .3s ease, border-color .3s ease;
+}
+/* label levels: even above the line, odd below, higher number further away */
+.tag {
+  position: absolute;
+  left: 0;
+  transform: translateX(-50%);
+  font-family: var(--serif);
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--ink-soft);
+  transition: color .3s ease;
+}
+.tag.lv0 { top: 94px; }
+.tag.lv1 { top: 134px; }
+.tag.lv2 { top: 68px; }
+.tag.lv3 { top: 160px; }
+.tag.lv4 { top: 42px; }
+.tag.lv5 { top: 186px; }
+.note {
+  position: absolute;
+  width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.readout {
+  min-height: 3.4em;
+  margin: 18px 0 0;
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.45;
+  color: var(--ink);
+  max-width: 30em;
+}
+.path li:first-child .tag { transform: none; }
+.path li:last-child .tag { transform: translateX(-100%); }
+.path li:hover .dot,
+.path li:focus-within .dot,
+.path li.active .dot { transform: scale(1.7); background: var(--ink); }
+.path li:hover .tag,
+.path li:focus-within .tag,
+.path li.active .tag { color: var(--ink); }
+.path li.now .dot { background: var(--accent); border-color: var(--accent); }
+.path li.now .tag { color: var(--accent); }
+.path li.now.active .dot { background: var(--accent); }
+
+/* ---------- small print ---------- */
+.small p { font-size: 15px; color: var(--ink-soft); }
+.small p:last-child { margin-bottom: 0; }
+
+/* ---------- sign-off ---------- */
+.sign {
+  margin-top: 72px;
+  padding-top: 28px;
+  border-top: 1px solid var(--rule);
+  font-size: 15px;
+}
+.sign p { margin: 0 0 6px; }
+
+/* ---------- small screens: the path becomes a plain list ---------- */
+@media (max-width: 640px) {
+  .page { padding: 72px 20px 72px; }
+  .path { height: auto; }
+  .path::before { display: none; }
+  .dot, .tag { display: none; }
+  .path li {
+    position: relative;
+    left: auto;
+    width: auto;
+    height: auto;
+    padding: 0 0 14px 20px;
+    border-left: 1px solid var(--rule);
+    margin-left: 4px;
+  }
+  .note { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; display: block; font-size: 15px; line-height: 1.45; }
+  .readout { display: none; }
+}
+
+/* ---------- motion ---------- */
+.reveal { opacity: 0; transform: translateY(10px); transition: opacity .9s ease, transform .9s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
